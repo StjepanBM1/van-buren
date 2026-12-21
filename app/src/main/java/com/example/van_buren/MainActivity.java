@@ -1,5 +1,6 @@
 package com.example.van_buren;
 
+import android.graphics.Color;
 import android.os.Bundle;
 
 import android.os.Bundle;
@@ -50,12 +51,15 @@ public class MainActivity extends AppCompatActivity {
         */
 
         // ispuni spinner s danima (1 - 31)
-        ArrayList<String> dani = new ArrayList<>();
+        ArrayList<String> dani = new ArrayList<>(); // arraylist jer zelimo da je promjenjive velicine
+
+        dani.add("odaberi dan rođenja");    // placeholder text
 
         for (int i = 1; i <= 31; i++) {
             dani.add(String.valueOf(i));
         }
 
+        // array adapter jer moramo prominit u view elemente
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_item,
@@ -93,7 +97,15 @@ public class MainActivity extends AppCompatActivity {
 
             // provjeri unos
             if (string_ime.isEmpty() || string_prezime.isEmpty()) {
+                pred_ispis.setTextColor(Color.RED);
                 pred_ispis.setText("unesi sve podatke!");
+                return;
+            }
+
+            // je li korisnik odabrao dan? ako je nista, ako nije, ispisi error
+            if (spinner.getSelectedItem().toString().equals(dani.get(0).toString())) {
+                pred_ispis.setTextColor(Color.RED);
+                pred_ispis.setText("odaberi dan rođenja!");
                 return;
             }
 
@@ -127,6 +139,7 @@ public class MainActivity extends AppCompatActivity {
             int index = Math.floorMod((int) ID, predvidanja.length);
 
             // ispis predvidadnja
+            pred_ispis.setTextColor(Color.BLACK);   // resetaj u crnu, u slucaju da smo errore pisali
             pred_ispis.setText(predvidanja[index]);
 
             // promini sliku; maknuto
