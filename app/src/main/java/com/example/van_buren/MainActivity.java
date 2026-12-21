@@ -46,6 +46,9 @@ public class MainActivity extends AppCompatActivity {
 
         TextView pred_ispis = findViewById(R.id.textView);  // za ispis predvidanja
 
+        // spremi def. boju
+        int DEF_BOJA = pred_ispis.getCurrentTextColor();
+
         /* orignalna ideja da će se i slika mijenjat; maknuto
         ImageView slika = findViewById(R.id.imageView);
         */
@@ -139,7 +142,7 @@ public class MainActivity extends AppCompatActivity {
             int index = Math.floorMod((int) ID, predvidanja.length);
 
             // ispis predvidadnja
-            pred_ispis.setTextColor(Color.BLACK);   // resetaj u crnu, u slucaju da smo errore pisali
+            pred_ispis.setTextColor(DEF_BOJA);
             pred_ispis.setText(predvidanja[index]);
 
             // promini sliku; maknuto
